@@ -14,10 +14,23 @@ btnAdicionar.addEventListener("click", function () {
     }
 
     const li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
 
-    li.className = "list-group-item";
+    const span = document.createElement("span");
+    span.textContent = texto;
 
-    li.textContent = texto;
+    const btnRemover = document.createElement("button");
+    btnRemover.textContent = "Remover";
+    btnRemover.className = "btn btn-danger btn-sm";
+
+    btnRemover.addEventListener("click", function () {
+        listaTarefas.removeChild(li);
+        mensagem.innerHTML = "Tarefa removida!";
+        mensagem.className = "text-warning fw-bold";
+    });
+
+    li.appendChild(span);
+    li.appendChild(btnRemover);
 
     listaTarefas.appendChild(li);
 
@@ -26,3 +39,4 @@ btnAdicionar.addEventListener("click", function () {
     mensagem.innerHTML = "Tarefa adicionada com sucesso!";
     mensagem.className = "text-success fw-bold";
 });
+
