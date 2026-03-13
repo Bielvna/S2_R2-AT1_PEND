@@ -16,8 +16,24 @@ btnAdicionar.addEventListener("click", function () {
     const li = document.createElement("li");
     li.className = "list-group-item d-flex justify-content-between align-items-center";
 
+    const div = document.createElement("div");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "form-check-input me-2";
+
     const span = document.createElement("span");
     span.textContent = texto;
+
+    checkbox.addEventListener("change", function () {
+        if (checkbox.checked) {
+            span.style.textDecoration = "line-through";
+            span.style.color = "gray";
+        } else {
+            span.style.textDecoration = "none";
+            span.style.color = "black";
+        }
+    });
 
     const btnRemover = document.createElement("button");
     btnRemover.textContent = "Remover";
@@ -29,7 +45,10 @@ btnAdicionar.addEventListener("click", function () {
         mensagem.className = "text-warning fw-bold";
     });
 
-    li.appendChild(span);
+    div.appendChild(checkbox);
+    div.appendChild(span);
+
+    li.appendChild(div);
     li.appendChild(btnRemover);
 
     listaTarefas.appendChild(li);
